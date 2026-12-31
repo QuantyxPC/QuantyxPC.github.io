@@ -34,17 +34,14 @@
     .tile h3 { font-family:'Orbitron',sans-serif; color:var(--cyan); font-size:.92rem; font-weight:800; margin-bottom:8px; }
     .tile p { color:var(--muted); font-size:.88rem; }
     footer { font-family:'Orbitron',sans-serif; text-align:center; padding:26px 14px; font-size:.7rem; font-weight:700; letter-spacing:.12em; color:#7c6ba1; border-top:1px solid rgba(255,255,255,.08); }
-
-    /* Responsive Countdown Layout */
     .ny-wrap { max-width:640px; margin:0 auto 22px; font-family:'Orbitron',sans-serif; }
     .ny-local { background:rgba(18,12,34,.95); border:1.5px solid var(--cyan); border-radius:12px; padding:10px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; box-shadow:0 0 20px rgba(0,245,212,.2); }
     .ny-local span { font-size:.7rem; color:var(--muted); letter-spacing:.12em; }
     .ny-local strong { font-size:clamp(1.05rem,4vw,1.35rem); color:var(--cyan); }
     .ny-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
     .ny-cell { background:rgba(18,12,34,.9); border:1px solid var(--purple); border-radius:10px; padding:8px 6px; text-align:center; }
-    .ny-cell div:first-child { font-size:.58rem; color:var(--muted); letter-spacing:.08em; margin-bottom:2px; }
-    .ny-cell div:last-child { font-size:.88rem; font-weight:900; color:#e0aaff; }
-
+    .ny-cell b { display:block; font-size:.58rem; color:var(--muted); letter-spacing:.08em; margin-bottom:2px; font-weight:700; }
+    .ny-cell span { font-size:.88rem; font-weight:900; color:#e0aaff; }
     @media (max-width:920px) { .grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:580px) {
       .nav-group a.link { display:none; }
@@ -69,7 +66,7 @@
     <div class="tag" id="heroTag">COMING SOON • UNITED KINGDOM</div>
     <h1>Engineered Custom PCs.</h1>
     <p>Bespoke gaming towers and high-output workstations built in the UK with matched hardware, clean cable paths, and verified cooling.</p>
-    <a href=https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn" style="padding:13px 26px;font-size:.86rem;">JOIN OUR WAITLIST</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn" style="padding:13px 26px;font-size:.86rem;">JOIN OUR WAITLIST</a>
   </main>
 
   <section id="mission">
@@ -128,10 +125,21 @@
       const u=rem(localTz);
       bar.textContent=u==='2027!'?'HAPPY NEW YEAR 2027 • QUANTYX PC':'2027 COUNTDOWN • '+u;
       if(u==='2027!'){document.getElementById('heroTag').textContent='HAPPY NEW YEAR 2027 • UNITED KINGDOM';boom();}
-wrap.innerHTML=<div class="ny-local"><span>YOUR LOCAL TIME</span><strong>${u}</strong></div><div class="ny-grid">${world.map(([n,tz])=>${n}${rem(tz)}).join('')}</div>;
-return run;
+      wrap.innerHTML='<div class="ny-local"><span>YOUR LOCAL TIME</span><strong>'+u+'</strong></div><div class="ny-grid">'+world.map(w=>'<div class="ny-cell"><b>'+w[0]+'</b><span>'+rem(w[1])+'</span></div>').join('')+'</div>';
+      return run;
+Use code with caution.
 }(),1000);
 })();
+
+
+
+Everything is inside that single unbroken block—swap your Google Form URL into both `PASTE_YOUR_LINK_HERE` spots and commit before midnight (56 minutes left!).
+
+<FollowUp>
+Drop a quick reply once you commit it so I can **check your live site** and verify the counter is running!
+</FollowUp>
+AI responses may include mistakes. Learn more
+
 
 
 
