@@ -5,76 +5,64 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Quantyx PC — Custom Gaming &amp; Workstation Rigs</title>
   <meta name="google-site-verification" content="gPe8qntRqwqvP2DyN3DUhlNkWPKXJsnSFLz9WCD0uC0">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305010a'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='64' fill='%2300f5d4'>Q</text></svg>">
   <style>
-    :root { --bg:#05010a; --card:rgba(18,12,34,.92); --cyan:#00f5d4; --purple:#9d4edd; --text:#f8f7ff; --muted:#c2b8e0; }
-    * { box-sizing:border-box; margin:0; padding:0; scroll-behavior:smooth; }
-    body { background:var(--bg) radial-gradient(ellipse at top,rgba(157,78,221,.35),transparent 60%); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.6; overflow-x:hidden; }
-    header { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 5%; background:rgba(5,1,10,.94); backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,245,212,.25); gap:10px; }
-    .logo { font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(.95rem,3.8vw,1.2rem); letter-spacing:.12em; color:#fff; text-decoration:none; white-space:nowrap; }
-    .logo b { color:var(--cyan); }
-    .nav-group { display:flex; align-items:center; gap:20px; }
-    .nav-group a.link { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
-    .nav-group a.link:hover { color:var(--cyan); }
-    .btn { display:inline-block; background:var(--cyan); color:var(--bg); padding:10px 16px; border-radius:8px; font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(.72rem,2.6vw,.82rem); letter-spacing:.06em; text-decoration:none; white-space:nowrap; box-shadow:0 0 18px rgba(0,245,212,.45); transition:.2s; }
-    .btn:hover { background:#fff; transform:translateY(-2px); box-shadow:0 0 28px rgba(0,245,212,.85); }
-    .hero { max-width:960px; margin:0 auto; padding:56px 18px 52px; text-align:center; }
-    .tag { display:inline-block; border:1px solid var(--cyan); color:var(--cyan); padding:5px 14px; border-radius:99px; font-family:'Orbitron',sans-serif; font-size:.7rem; font-weight:800; letter-spacing:.16em; margin-bottom:16px; }
-    h1 { font-family:'Orbitron',sans-serif; font-size:clamp(1.85rem,6.5vw,4.1rem); font-weight:900; line-height:1.12; margin-bottom:16px; background:linear-gradient(135deg,#fff,#e0aaff,var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero p { color:var(--muted); font-size:clamp(.95rem,2.5vw,1.12rem); max-width:580px; margin:0 auto 24px; }
-    section { max-width:1040px; margin:0 auto 64px; padding:0 18px; }
-    h2 { font-family:'Orbitron',sans-serif; text-align:center; font-size:clamp(1.3rem,4.2vw,1.9rem); font-weight:900; letter-spacing:.06em; margin-bottom:24px; }
-    .banner-box { background:var(--card); border:1.5px solid var(--purple); border-radius:16px; padding:26px 20px; text-align:center; max-width:840px; margin:0 auto; color:#e4e0f5; font-size:clamp(.92rem,2.3vw,1.05rem); box-shadow:0 0 32px rgba(157,78,221,.16); }
-    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-    .tile { background:var(--card); border:1px solid rgba(0,245,212,.28); border-radius:14px; padding:22px 18px; transition:.2s; }
-    .tile:hover { transform:translateY(-4px); border-color:var(--cyan); box-shadow:0 8px 24px rgba(0,245,212,.15); }
-    .tile h3 { font-family:'Orbitron',sans-serif; color:var(--cyan); font-size:.92rem; font-weight:800; margin-bottom:8px; }
-    .tile p { color:var(--muted); font-size:.88rem; }
-    footer { font-family:'Orbitron',sans-serif; text-align:center; padding:26px 14px; font-size:.7rem; font-weight:700; letter-spacing:.12em; color:#7c6ba1; border-top:1px solid rgba(255,255,255,.08); }
-    .ny-wrap { max-width:640px; margin:0 auto 22px; font-family:'Orbitron',sans-serif; }
-    .ny-local { background:rgba(18,12,34,.95); border:1.5px solid var(--cyan); border-radius:12px; padding:10px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; box-shadow:0 0 20px rgba(0,245,212,.2); }
-    .ny-local span { font-size:.7rem; color:var(--muted); letter-spacing:.12em; }
-    .ny-local strong { font-size:clamp(1.05rem,4vw,1.35rem); color:var(--cyan); }
-    .ny-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-    .ny-cell { background:rgba(18,12,34,.9); border:1px solid var(--purple); border-radius:10px; padding:8px 6px; text-align:center; }
-    .ny-cell b { display:block; font-size:.58rem; color:var(--muted); letter-spacing:.08em; margin-bottom:2px; font-weight:700; }
-    .ny-cell span { font-size:.88rem; font-weight:900; color:#e0aaff; }
-    @media (max-width:920px) { .grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:580px) {
-      .nav-group a.link { display:none; }
-      .grid { grid-template-columns:1fr; }
-      .ny-grid { grid-template-columns:repeat(2,1fr); }
-      .hero { padding:40px 16px 38px; }
-      section { margin-bottom:48px; }
-    }
+    :root{--bg:#05010a;--card:rgba(18,12,34,.94);--cyan:#00f5d4;--purple:#9d4edd;--text:#f8f7ff;--muted:#c2b8e0}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg) radial-gradient(ellipse at top,rgba(157,78,221,.35),transparent 60%);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+    .top-bar{background:linear-gradient(90deg,#9d4edd,#00f5d4,#9d4edd);color:#05010a;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-align:center;padding:8px 10px}
+    header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(5,1,10,.94);border-bottom:1px solid rgba(0,245,212,.25)}
+    .logo{font-weight:900;font-size:1.15rem;letter-spacing:.12em;color:#fff;text-decoration:none}
+    .logo b{color:var(--cyan)}
+    .btn{display:inline-block;background:var(--cyan);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:900;font-size:.8rem;letter-spacing:.06em;text-decoration:none;box-shadow:0 0 18px rgba(0,245,212,.45)}
+    .hero{max-width:960px;margin:0 auto;padding:42px 18px;text-align:center}
+    .ny-box{max-width:560px;margin:0 auto 22px}
+    .ny-main{background:var(--card);border:1.5px solid var(--cyan);border-radius:12px;padding:10px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+    .ny-main span{font-size:.72rem;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .ny-main strong{font-size:1.3rem;color:var(--cyan)}
+    .ny-cities{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .ny-item{background:var(--card);border:1px solid var(--purple);border-radius:10px;padding:8px;text-align:center}
+    .ny-item b{display:block;font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+    .ny-item span{font-size:.92rem;font-weight:900;color:#e0aaff}
+    .tag{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);padding:5px 14px;border-radius:99px;font-size:.7rem;font-weight:800;letter-spacing:.16em;margin-bottom:16px}
+    h1{font-size:clamp(1.9rem,6.5vw,4rem);font-weight:900;line-height:1.12;margin-bottom:16px;background:linear-gradient(135deg,#fff,#e0aaff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{color:var(--muted);font-size:1rem;max-width:580px;margin:0 auto 24px}
+    section{max-width:1040px;margin:0 auto 52px;padding:0 18px}
+    h2{text-align:center;font-size:1.45rem;font-weight:900;letter-spacing:.06em;margin-bottom:18px}
+    .banner-box{background:var(--card);border:1.5px solid var(--purple);border-radius:16px;padding:24px 18px;text-align:center;max-width:840px;margin:0 auto;color:#e4e0f5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .tile{background:var(--card);border:1px solid rgba(0,245,212,.28);border-radius:14px;padding:20px}
+    .tile h3{color:var(--cyan);font-size:.95rem;font-weight:800;margin-bottom:6px}
+    .tile p{color:var(--muted);font-size:.88rem}
+    footer{text-align:center;padding:24px;font-size:.72rem;letter-spacing:.12em;color:#7c6ba1;border-top:1px solid rgba(255,255,255,.08)}
+    canvas{position:fixed;inset:0;pointer-events:none;z-index:99}
   </style>
 </head>
 <body>
+  <div class="top-bar" id="topBar">COUNTDOWN TO 2027 • LOADING...</div>
   <header>
     <a href="#" class="logo">QUANTYX<b>PC</b></a>
-    <div class="nav-group">
-      <a href="#mission" class="link">Mission</a>
-      <a href="#pillars" class="link">Standards</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn">JOIN WAITLIST</a>
-    </div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn">JOIN WAITLIST</a>
   </header>
-
   <main class="hero">
+    <div class="ny-box" id="nyBox">
+      <div class="ny-main"><span>YOUR LOCAL TIME</span><strong id="tLocal">--:--:--</strong></div>
+      <div class="ny-cities">
+        <div class="ny-item"><b>LONDON</b><span id="tLon">--:--:--</span></div>
+        <div class="ny-item"><b>NEW YORK</b><span id="tNy">--:--:--</span></div>
+        <div class="ny-item"><b>PARIS</b><span id="tPar">--:--:--</span></div>
+        <div class="ny-item"><b>TOKYO</b><span id="tTok">--:--:--</span></div>
+      </div>
+    </div>
     <div class="tag" id="heroTag">COMING SOON • UNITED KINGDOM</div>
     <h1>Engineered Custom PCs.</h1>
     <p>Bespoke gaming towers and high-output workstations built in the UK with matched hardware, clean cable paths, and verified cooling.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn" style="padding:13px 26px;font-size:.86rem;">JOIN OUR WAITLIST</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn" style="padding:13px 26px">JOIN OUR WAITLIST</a>
   </main>
-
-  <section id="mission">
+  <section>
     <h2>BUILT WITHOUT COMPROMISE</h2>
     <div class="banner-box">Every Quantyx PC system is assembled by hand in the UK—combining balanced parts, tidy rear cable routing, tuned BIOS profiles, and full thermal stress testing before it ever reaches your desk.</div>
   </section>
-
-  <section id="pillars">
+  <section>
     <h2>THE FOUR PILLARS</h2>
     <div class="grid">
       <div class="tile"><h3>01. BALANCED SPECS</h3><p>CPU, GPU, and power delivery matched for maximum frame rates and efficiency.</p></div>
@@ -83,54 +71,78 @@
       <div class="tile"><h3>04. STRESS VERIFIED</h3><p>Extended thermal and stability benchmarks completed so your system is ready on day one.</p></div>
     </div>
   </section>
-
   <footer>QUANTYX PC • UNITED KINGDOM • 2027</footer>
-
+  <canvas id="fw"></canvas>
   <script>
-  (function(){
-    const stop=new Date(2027,0,2,0,0,0);
-    if(new Date()>=stop)return;
-    const localTz=Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const world=[['LONDON','Europe/London'],['NEW YORK','America/New_York'],['PARIS','Europe/Paris'],['TOKYO','Asia/Tokyo']];
-    const bar=document.body.insertBefore(document.createElement('div'),document.body.firstChild);
-    bar.style.cssText='background:linear-gradient(90deg,#9d4edd,#00f5d4,#9d4edd);color:#05010a;font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(.68rem,2.4vw,.8rem);letter-spacing:.08em;text-align:center;padding:8px 10px;';
-    const wrap=document.createElement('div');
-    wrap.className='ny-wrap';
-    const hero=document.querySelector('.hero');
-    hero.insertBefore(wrap,hero.querySelector('h1'));
-    let lit=false;
-    function boom(){
-      if(lit)return;lit=true;
-      const c=document.body.appendChild(document.createElement('canvas'));
-      c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;';
-      const x=c.getContext('2d');
-      let p=[],t0=0,cols=['#00f5d4','#9d4edd','#e0aaff','#ffffff'];
-      (window.onresize=()=>{c.width=innerWidth;c.height=innerHeight;})();
-      requestAnimationFrame(function f(t){
-        if(new Date()>=stop)return c.remove();
-        x.clearRect(0,0,c.width,c.height);
-        if(t-t0>1200){t0=t;const bx=Math.random()*c.width*.8+c.width*.1,by=Math.random()*c.height*.45+c.height*.08,col=cols[Math.floor(Math.random()*4)];for(let i=0;i<26;i++){const a=(Math.PI*2*i)/26,sp=Math.random()*2.4+1.2;p.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,col});}}
-        p=p.filter(o=>(o.x+=o.vx,o.y+=o.vy,o.vy+=.03,o.a*=.965)>.03);
-        p.forEach(o=>{x.globalAlpha=o.a;x.fillStyle=o.col;x.fillRect(o.x,o.y,3,3);});
-        requestAnimationFrame(f);
-      });
+    var stop = new Date(2027, 0, 2, 0, 0, 0);
+    var cv = document.getElementById('fw');
+    var cx = cv.getContext('2d');
+    var sparks = [], lit = false;
+
+    function getLeft(tz) {
+      var now = tz ? new Date(new Date().toLocaleString('en-US', { timeZone: tz })) : new Date();
+      var d = new Date(2027, 0, 1, 0, 0, 0) - now;
+      if (d <= 0) return '2027!';
+      var h = String(Math.floor(d / 3600000)).padStart(2, '0');
+      var m = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
+      var s = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+      return h + ':' + m + ':' + s;
     }
-    function rem(tz){
-      const d=new Date(2027,0,1)-new Date(new Date().toLocaleString('en-US',{timeZone:tz}));
-      if(d<=0)return '2027!';
-      return [Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(n=>String(n).padStart(2,'0')).join(':');
+
+    function burst() {
+      var bx = Math.random() * cv.width * 0.8 + cv.width * 0.1;
+      var by = Math.random() * cv.height * 0.4 + cv.height * 0.1;
+      var cols = ['#00f5d4', '#9d4edd', '#e0aaff', '#ffffff'];
+      var c = cols[Math.floor(Math.random() * 4)];
+      for (var i = 0; i < 24; i++) {
+        var a = (Math.PI * 2 * i) / 24;
+        sparks.push({ x: bx, y: by, vx: Math.cos(a) * 2.5, vy: Math.sin(a) * 2.5, life: 1, c: c });
+      }
     }
-    const iv=setInterval(function run(){
-      if(new Date()>=stop){bar.remove();wrap.remove();clearInterval(iv);return;}
-      const u=rem(localTz);
-      bar.textContent=u==='2027!'?'HAPPY NEW YEAR 2027 • QUANTYX PC':'2027 COUNTDOWN • '+u;
-      if(u==='2027!'){document.getElementById('heroTag').textContent='HAPPY NEW YEAR 2027 • UNITED KINGDOM';boom();}
-      wrap.innerHTML='<div class="ny-local"><span>YOUR LOCAL TIME</span><strong>'+u+'</strong></div><div class="ny-grid">'+world.map(w=>'<div class="ny-cell"><b>'+w[0]+'</b><span>'+rem(w[1])+'</span></div>').join('')+'</div>';
-       return run;
-    }(),1000);
-  })();
+
+    function draw() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life *= 0.96;
+        cx.globalAlpha = p.life;
+        cx.fillStyle = p.c;
+        cx.fillRect(p.x, p.y, 3, 3);
+        if (p.life < 0.03) sparks.splice(i, 1);
+      }
+      if (lit && new Date() < stop) requestAnimationFrame(draw);
+    }
+
+    function update() {
+      if (new Date() >= stop) {
+        document.getElementById('topBar').style.display = 'none';
+        document.getElementById('nyBox').style.display = 'none';
+        lit = false;
+        return;
+      }
+      var loc = getLeft();
+      document.getElementById('tLocal').textContent = loc;
+      document.getElementById('tLon').textContent = getLeft('Europe/London');
+      document.getElementById('tNy').textContent = getLeft('America/New_York');
+      document.getElementById('tPar').textContent = getLeft('Europe/Paris');
+      document.getElementById('tTok').textContent = getLeft('Asia/Tokyo');
+      if (loc === '2027!') {
+        document.getElementById('topBar').textContent = 'HAPPY NEW YEAR 2027 • QUANTYX PC';
+        document.getElementById('heroTag').textContent = 'HAPPY NEW YEAR 2027 • UNITED KINGDOM';
+        if (!lit) {
+          lit = true;
+          cv.width = window.innerWidth;
+          cv.height = window.innerHeight;
+          setInterval(burst, 1100);
+          draw();
+        }
+      } else {
+        document.getElementById('topBar').textContent = 'COUNTDOWN TO 2027 • ' + loc;
+      }
+    }
+    update();
+    setInterval(update, 1000);
   </script>
 </body>
 </html>
-
 
