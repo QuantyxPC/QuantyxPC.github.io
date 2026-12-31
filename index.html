@@ -1,147 +1,118 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QUANTYX PC | Coming Soon</title>
-  <meta name="google-site-verification" content="gPe8qntRqwqvP2DyN3DUhlNkWPKXJsnSFLz9WCD0uC0" />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quantyx PC — Custom Gaming &amp; Workstation Rigs</title>
+  <meta name="google-site-verification" content="gPe8qntRqwqvP2DyN3DUhlNkWPKXJsnSFLz9WCD0uC0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305010a'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='64' fill='%2300f5d4'>Q</text></svg>">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body {
-      background: #06010d radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.32), transparent 60%);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Responsive Navigation (PC, Tablet & Phone) */
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 6%; background: rgba(6, 1, 13, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 245, 212, 0.2);
-      gap: 12px;
-    }
-    .logo {
-      font-family: 'Orbitron', sans-serif; font-weight: 900;
-      font-size: clamp(0.95rem, 3.5vw, 1.25rem); letter-spacing: 0.14em;
-      color: #fff; text-decoration: none; white-space: nowrap;
-    }
-    .logo span { color: #00f5d4; }
-    .nav-right { display: flex; gap: 24px; align-items: center; }
-    .nav-link { color: #c8b6ff; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
-    .nav-link:hover { color: #00f5d4; }
-    .nav-cta {
-      background: #00f5d4; color: #06010d; padding: 10px 18px; border-radius: 8px;
-      font-family: 'Orbitron', sans-serif; font-size: clamp(0.72rem, 2.5vw, 0.82rem);
-      font-weight: 900; letter-spacing: 0.06em; text-decoration: none;
-      white-space: nowrap; box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
-      transition: 0.2s;
-    }
-    .nav-cta:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 0 26px rgba(0, 245, 212, 0.85); }
-
-    /* Hero Section */
-    .hero { max-width: 960px; margin: 0 auto; padding: 100px 24px 80px; text-align: center; }
-    .badge {
-      display: inline-block; border: 1px solid #00f5d4; color: #00f5d4;
-      font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em;
-      padding: 6px 16px; border-radius: 99px; margin-bottom: 20px;
-    }
-    h1 {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(2.1rem, 6.5vw, 4.5rem); font-weight: 900;
-      line-height: 1.12; margin-bottom: 20px;
-      background: linear-gradient(135deg, #fff, #e0aaff, #00f5d4);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { font-size: clamp(1rem, 2.5vw, 1.18rem); color: #c8b6ff; max-width: 620px; margin: 0 auto; }
-
-    /* Sections */
-    section { max-width: 1060px; margin: 0 auto 85px; padding: 0 24px; }
-    h2 {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(1.45rem, 4vw, 2.1rem);
-      text-align: center; margin-bottom: 32px; letter-spacing: 0.06em;
-    }
-    .about {
-      background: rgba(16, 12, 28, 0.9); border: 1.5px solid #9d4edd;
-      border-radius: 18px; padding: 36px 30px; text-align: center;
-      color: #d8d8e8; font-size: clamp(0.96rem, 2.2vw, 1.08rem); line-height: 1.75;
-      max-width: 860px; margin: 0 auto;
-    }
-
-    /* 4 Columns on PC, 2x2 on Tablet, 1 Column on Phone */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .card {
-      background: rgba(16, 12, 28, 0.85); border: 1px solid rgba(0, 245, 212, 0.3);
-      border-radius: 16px; padding: 26px 22px; transition: 0.2s;
-    }
-    .card:hover { transform: translateY(-4px); border-color: #00f5d4; }
-    .card h3 { font-family: 'Orbitron', sans-serif; color: #00f5d4; font-size: 0.98rem; margin-bottom: 8px; }
-    .card p { font-size: 0.92rem; color: #b8b8d0; }
-
-    footer {
-      text-align: center; padding: 32px 16px; font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem; letter-spacing: 0.12em; color: #7b6899;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
-    /* Tablet Breakpoint (iPads & Small Laptops) */
-    @media (max-width: 960px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding: 80px 24px 65px; }
-    }
-
-    /* Phone Breakpoint */
-    @media (max-width: 600px) {
-      .nav-link { display: none; }
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding: 60px 18px 48px; }
-      section { margin-bottom: 52px; padding: 0 18px; }
-      .about { padding: 24px 18px; }
-    }
+    :root { --bg:#05010a; --card:rgba(18,12,34,.92); --cyan:#00f5d4; --purple:#9d4edd; --text:#f8f7ff; --muted:#c2b8e0; }
+    * { box-sizing:border-box; margin:0; padding:0; scroll-behavior:smooth; }
+    body { background:var(--bg) radial-gradient(ellipse at top,rgba(157,78,221,.35),transparent 60%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; overflow-x:hidden; }
+    header { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:16px 6%; background:rgba(5,1,10,.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,245,212,.25); }
+    .logo { font-weight:900; font-size:1.2rem; letter-spacing:.14em; color:#fff; text-decoration:none; }
+    .logo b { color:var(--cyan); }
+    .nav-group { display:flex; align-items:center; gap:22px; }
+    .nav-group a.link { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
+    .nav-group a.link:hover { color:var(--cyan); }
+    .btn { display:inline-block; background:var(--cyan); color:var(--bg); padding:10px 18px; border-radius:8px; font-weight:900; font-size:.82rem; letter-spacing:.06em; text-decoration:none; box-shadow:0 0 18px rgba(0,245,212,.45); transition:.2s; }
+    .btn:hover { background:#fff; transform:translateY(-2px); box-shadow:0 0 28px rgba(0,245,212,.85); }
+    .hero { max-width:960px; margin:0 auto; padding:80px 20px 64px; text-align:center; }
+    .tag { display:inline-block; border:1px solid var(--cyan); color:var(--cyan); padding:6px 16px; border-radius:99px; font-size:.75rem; font-weight:800; letter-spacing:.18em; margin-bottom:20px; }
+    h1 { font-size:clamp(2.2rem,6.5vw,4.3rem); font-weight:900; line-height:1.1; margin-bottom:18px; background:linear-gradient(135deg,#fff,#e0aaff,var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { color:var(--muted); font-size:clamp(1rem,2.4vw,1.15rem); max-width:600px; margin:0 auto 28px; }
+    section { max-width:1040px; margin:0 auto 76px; padding:0 20px; }
+    h2 { text-align:center; font-size:clamp(1.4rem,4vw,2rem); font-weight:900; letter-spacing:.06em; margin-bottom:28px; }
+    .banner-box { background:var(--card); border:1.5px solid var(--purple); border-radius:18px; padding:32px 24px; text-align:center; max-width:840px; margin:0 auto; color:#e4e0f5; box-shadow:0 0 32px rgba(157,78,221,.16); }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .tile { background:var(--card); border:1px solid rgba(0,245,212,.28); border-radius:16px; padding:24px 20px; transition:.2s; }
+    .tile:hover { transform:translateY(-4px); border-color:var(--cyan); box-shadow:0 8px 24px rgba(0,245,212,.15); }
+    .tile h3 { color:var(--cyan); font-size:.96rem; font-weight:800; margin-bottom:8px; }
+    .tile p { color:var(--muted); font-size:.9rem; }
+    footer { text-align:center; padding:30px 16px; font-size:.74rem; font-weight:700; letter-spacing:.12em; color:#7c6ba1; border-top:1px solid rgba(255,255,255,.08); }
+    @media (max-width:920px) { .grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:580px) { .nav-group a.link { display:none; } .grid { grid-template-columns:1fr; } .hero { padding:54px 16px 42px; } }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="#" class="logo">QUANTYX<span>PC</span></a>
-    <div class="nav-right">
-      <a href="#about" class="nav-link">About</a>
-      <a href="#standard" class="nav-link">The Standard</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwaFZ8pegTrC8b4ZjHNYBJ91tHqsdeeekaMh0ce7Fe0XAAUg/viewform?usp=dialog" target="_blank" class="nav-cta">JOIN WAITLIST</a>
+  <header>
+    <a href="#" class="logo">QUANTYX<b>PC</b></a>
+    <div class="nav-group">
+      <a href="#mission" class="link">Mission</a>
+      <a href="#pillars" class="link">Standards</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwaFZ8pegTrC8b4ZjHNYBJ91tHqsdeeekaMh0ce7Fe0XAAUg/viewform?usp=dialog" target="_blank" class="btn">JOIN WAITLIST</a>
     </div>
-  </nav>
+  </header>
 
-  <div class="hero">
-    <div class="badge">COMING SOON • UK</div>
-    <h1>NEXT-LEVEL CUSTOM PCS.</h1>
-    <p>Hand-built gaming rigs and high-performance workstations engineered for extreme speed, clean cables, and zero compromise.</p>
-  </div>
+  <main class="hero">
+    <div class="tag" id="heroTag">COMING SOON • UNITED KINGDOM</div>
+    <h1>Engineered Custom PCs.</h1>
+    <p>Bespoke gaming towers and high-output workstations built in the UK with matched hardware, clean cable paths, and verified cooling.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwaFZ8pegTrC8b4ZjHNYBJ91tHqsdeeekaMh0ce7Fe0XAAUg/viewform?usp=dialog" target="_blank" class="btn" style="padding:14px 28px;font-size:.92rem;">GET EARLY ACCESS →</a>
+  </main>
 
-  <section id="about">
-    <h2>WHAT IS QUANTYX PC?</h2>
-    <div class="about">
-      We are launching a new standard for custom-built PCs in the UK. Every Quantyx PC system is designed around balanced hardware, maximum airflow, and tidy cable routing—so your machine runs cool, quiet, and fast right out of the box.
-    </div>
+  <section id="mission">
+    <h2>BUILT WITHOUT COMPROMISE</h2>
+    <div class="banner-box">Every Quantyx PC system is assembled by hand in the UK—combining balanced parts, tidy rear cable routing, tuned BIOS profiles, and full thermal stress testing before it ever reaches your desk.</div>
   </section>
 
-  <section id="standard">
-    <h2>THE QUANTYX STANDARD</h2>
+  <section id="pillars">
+    <h2>THE FOUR PILLARS</h2>
     <div class="grid">
-      <div class="card"><h3>01. BALANCED PARTS</h3><p>No bottlenecked pairings—every CPU, GPU, and PSU is matched for peak efficiency.</p></div>
-      <div class="card"><h3>02. CLEAN ROUTING</h3><p>Every cable is routed and tied down behind the motherboard tray for maximum airflow.</p></div>
-      <div class="card"><h3>03. BIOS TUNED</h3><p>Updated firmware, custom fan curves, and full memory speeds enabled out of the box.</p></div>
-      <div class="card"><h3>04. STRESS TESTED</h3><p>Benchmarked under full load so your rig runs cool and rock-solid from day one.</p></div>
+      <div class="tile"><h3>01. BALANCED SPECS</h3><p>CPU, GPU, and power delivery matched for maximum frame rates and efficiency.</p></div>
+      <div class="tile"><h3>02. CLEAN WIRING</h3><p>Hidden rear cable channels for sharp aesthetics and unobstructed intake airflow.</p></div>
+      <div class="tile"><h3>03. TUNED FIRMWARE</h3><p>Latest BIOS updates, full rated RAM speeds, and quiet custom fan curves enabled.</p></div>
+      <div class="tile"><h3>04. STRESS VERIFIED</h3><p>Extended thermal and stability benchmarks completed so your system is ready on day one.</p></div>
     </div>
   </section>
 
-  <footer>© 2026 QUANTYX PC • UNITED KINGDOM • COMING SOON</footer>
+  <footer>QUANTYX PC • UNITED KINGDOM • 2027</footer>
+
+  <script>
+  (function(){
+    const stop=new Date(2027,0,2,0,0,0);
+    if(new Date()>=stop)return;
+    const cities=[['YOUR CLOCK',Intl.DateTimeFormat().resolvedOptions().timeZone],['LONDON','Europe/London'],['NEW YORK','America/New_York'],['PARIS','Europe/Paris'],['TOKYO','Asia/Tokyo']];
+    const bar=document.body.insertBefore(document.createElement('div'),document.body.firstChild);
+    bar.style.cssText='background:linear-gradient(90deg,#9d4edd,#00f5d4,#9d4edd);color:#05010a;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-align:center;padding:9px;';
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 24px;max-width:740px;';
+    const hero=document.querySelector('.hero');
+    hero.insertBefore(row,hero.querySelector('h1'));
+    let lit=false;
+    function boom(){
+      if(lit)return;lit=true;
+      const c=document.body.appendChild(document.createElement('canvas'));
+      c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;';
+      const x=c.getContext('2d');
+      let p=[],t0=0,cols=['#00f5d4','#9d4edd','#e0aaff','#ffffff'];
+      (window.onresize=()=>{c.width=innerWidth;c.height=innerHeight;})();
+      requestAnimationFrame(function f(t){
+        if(new Date()>=stop)return c.remove();
+        x.clearRect(0,0,c.width,c.height);
+        if(t-t0>1200){t0=t;const bx=Math.random()*c.width*.8+c.width*.1,by=Math.random()*c.height*.45+c.height*.08,col=cols[Math.floor(Math.random()*4)];for(let i=0;i<26;i++){const a=(Math.PI*2*i)/26,sp=Math.random()*2.4+1.2;p.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,col});}}
+        p=p.filter(o=>(o.x+=o.vx,o.y+=o.vy,o.vy+=.03,o.a*=.965)>.03);
+        p.forEach(o=>{x.globalAlpha=o.a;x.fillStyle=o.col;x.fillRect(o.x,o.y,3,3);});
+        requestAnimationFrame(f);
+      });
+    }
+    function rem(tz){
+      const d=new Date(2027,0,1)-new Date(new Date().toLocaleString('en-US',{timeZone:tz}));
+      if(d<=0)return '2027!';
+      return [Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(n=>String(n).padStart(2,'0')).join(':');
+    }
+    const iv=setInterval(function run(){
+      if(new Date()>=stop){bar.remove();row.remove();clearInterval(iv);return;}
+      const u=rem(cities[0][1]);
+      bar.textContent=u==='2027!'?'HAPPY NEW YEAR 2027 • QUANTYX PC':'COUNTDOWN TO 2027 • '+u;
+      if(u==='2027!'){document.getElementById('heroTag').textContent='HAPPY NEW YEAR 2027 • UNITED KINGDOM';boom();}
+      row.innerHTML=cities.map(([n,tz],i)=>{const v=rem(tz);return`<div style="background:rgba(18,12,34,.94);border:1.5px solid ${i?'#9d4edd':'#00f5d4'};border-radius:12px;padding:10px 14px;min-width:116px;"><div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#c2b8e0;margin-bottom:3px;">${n}</div><div style="font-size:1.05rem;font-weight:900;color:${v==='2027!'?'#e0aaff':'#00f5d4'};">${v}</div></div>`;}).join('');
+      return run;
+    }(),1000);
+  })();
+  </script>
 </body>
 </html>
+
+
