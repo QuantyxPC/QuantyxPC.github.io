@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QUANTYX PC | Coming Soon</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
@@ -17,15 +19,23 @@
       position: sticky; top: 0; z-index: 10;
       display: flex; justify-content: space-between; align-items: center;
       padding: 18px 8%; background: rgba(6, 1, 13, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(0, 245, 212, 0.2);
     }
     .logo { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.2rem; letter-spacing: 0.15em; color: #fff; text-decoration: none; }
     .logo span { color: #00f5d4; }
+    .nav-right { display: flex; gap: 26px; align-items: center; }
+    .nav-link { color: #c8b6ff; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
+    .nav-link:hover { color: #00f5d4; }
     .nav-cta {
-      background: #00f5d4; color: #06010d; padding: 9px 18px; border-radius: 8px;
-      font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 900; text-decoration: none;
+      background: #00f5d4; color: #06010d; padding: 10px 20px; border-radius: 8px;
+      font-family: 'Orbitron', sans-serif; font-size: 0.82rem; font-weight: 900;
+      letter-spacing: 0.08em; text-decoration: none;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+      transition: 0.2s;
     }
-    .hero { max-width: 900px; margin: 0 auto; padding: 100px 24px 80px; text-align: center; }
+    .nav-cta:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 0 28px rgba(0, 245, 212, 0.85); }
+    .hero { max-width: 900px; margin: 0 auto; padding: 110px 24px 90px; text-align: center; }
     .badge {
       display: inline-block; border: 1px solid #00f5d4; color: #00f5d4;
       font-family: 'Orbitron', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em;
@@ -37,16 +47,9 @@
       background: linear-gradient(135deg, #fff, #e0aaff, #00f5d4);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { font-size: 1.15rem; color: #c8b6ff; max-width: 600px; margin: 0 auto 36px; }
-    .btn {
-      display: inline-block; background: #00f5d4; color: #06010d; font-family: 'Orbitron', sans-serif;
-      font-weight: 900; font-size: 0.95rem; letter-spacing: 0.1em; text-decoration: none;
-      padding: 18px 36px; border-radius: 10px; box-shadow: 0 0 25px rgba(0, 245, 212, 0.5);
-      transition: 0.2s;
-    }
-    .btn:hover { transform: translateY(-3px); background: #fff; }
+    .hero p { font-size: 1.15rem; color: #c8b6ff; max-width: 600px; margin: 0 auto; }
     section { max-width: 980px; margin: 0 auto 90px; padding: 0 24px; }
-    h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; text-align: center; margin-bottom: 36px; }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; text-align: center; margin-bottom: 36px; letter-spacing: 0.06em; }
     .about {
       background: rgba(16, 12, 28, 0.9); border: 1.5px solid #9d4edd;
       border-radius: 18px; padding: 36px; text-align: center; color: #d8d8e8; font-size: 1.05rem;
@@ -54,53 +57,45 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
     .card {
       background: rgba(16, 12, 28, 0.85); border: 1px solid rgba(0, 245, 212, 0.3);
-      border-radius: 16px; padding: 26px;
+      border-radius: 16px; padding: 26px; transition: 0.2s;
     }
+    .card:hover { transform: translateY(-4px); border-color: #00f5d4; }
     .card h3 { font-family: 'Orbitron', sans-serif; color: #00f5d4; font-size: 1rem; margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: #b8b8d0; }
-    .cta {
-      background: linear-gradient(135deg, #240046, #0d0d18); border: 1.5px solid #00f5d4;
-      border-radius: 20px; padding: 55px 28px; text-align: center;
-    }
-    .cta p { color: #d8c8ff; margin: 12px auto 28px; max-width: 500px; }
-    footer { text-align: center; padding: 34px; font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: #7b6899; }
+    footer { text-align: center; padding: 34px; font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: #7b6899; border-top: 1px solid rgba(255,255,255,0.08); }
+    @media (max-width: 640px) { .nav-link { display: none; } }
   </style>
 </head>
 <body>
   <nav>
     <a href="#" class="logo">QUANTYX<span>PC</span></a>
-    <a href="PASTE_GOOGLE_FORM_LINK_HERE" target="_blank" class="nav-cta">JOIN WAITLIST</a>
+    <div class="nav-right">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#standard" class="nav-link">The Standard</a>
+      <a href="PASTE_GOOGLE_FORM_LINK_HERE" target="_blank" class="nav-cta">JOIN THE WAITLIST</a>
+    </div>
   </nav>
 
   <div class="hero">
     <div class="badge">COMING SOON • UK</div>
     <h1>NEXT-LEVEL CUSTOM PCS.</h1>
     <p>Hand-built gaming rigs and high-performance workstations engineered for extreme speed, clean cables, and zero compromise.</p>
-    <a href="PASTE_GOOGLE_FORM_LINK_HERE" target="_blank" class="btn">JOIN THE WAITLIST</a>
   </div>
 
-  <section>
+  <section id="about">
     <h2>WHAT IS QUANTYX PC?</h2>
     <div class="about">
       We are launching a new standard for custom-built PCs in the UK. Every Quantyx PC system is designed around balanced hardware, maximum airflow, and tidy cable routing—so your machine runs cool, quiet, and fast right out of the box.
     </div>
   </section>
 
-  <section>
+  <section id="standard">
     <h2>THE QUANTYX STANDARD</h2>
     <div class="grid">
       <div class="card"><h3>01. BALANCED PARTS</h3><p>No bottlenecked pairings—every CPU, GPU, and PSU is matched for peak efficiency.</p></div>
       <div class="card"><h3>02. CLEAN ROUTING</h3><p>Every cable is routed and tied down behind the motherboard tray for maximum airflow.</p></div>
       <div class="card"><h3>03. BIOS TUNED</h3><p>Updated firmware, custom fan curves, and full memory speeds enabled out of the box.</p></div>
       <div class="card"><h3>04. STRESS TESTED</h3><p>Benchmarked under full load so your rig runs cool and rock-solid from day one.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="cta">
-      <h2>BE FIRST IN LINE AT LAUNCH</h2>
-      <p>Join the waitlist to get notified the exact moment Quantyx PC officially goes live.</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXeQzib3cI-XhfknJRndPBlnduPL2Fs56zT5hPdVqBl1Ps9w/viewform?usp=dialog" target="_blank" class="btn">JOIN THE WAITLIST</a>
     </div>
   </section>
 
