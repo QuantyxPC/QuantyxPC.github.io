@@ -71,7 +71,7 @@
       <div class="tile"><h3>04. STRESS VERIFIED</h3><p>Extended thermal and stability benchmarks completed so your system is ready on day one.</p></div>
     </div>
   </section>
-  <footer>QUANTYX PC • UNITED KINGDOM • 2027</footer>
+  <footer>QUANTYX PC • UNITED KINGDOM • <span id="yr">2026</span></footer>
   <canvas id="fw"></canvas>
   <script>
     var stop = new Date(2027, 0, 2, 0, 0, 0);
@@ -114,6 +114,7 @@
     }
 
     function update() {
+      document.getElementById('yr').textContent = new Date().getFullYear();
       if (new Date() >= stop) {
         document.getElementById('topBar').style.display = 'none';
         document.getElementById('nyBox').style.display = 'none';
@@ -145,4 +146,3 @@
   </script>
 </body>
 </html>
-
